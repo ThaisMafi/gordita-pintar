@@ -10,3 +10,6 @@ Si lo subes dentro de la misma web que Gordita: Juegos, como carpeta `pintar/`, 
 
 Para actualizar: sustituye `index.html` y cambia el número de VERSION en `sw.js`.
 La foto del dibujo: el botón de la cámara abre "Compartir" (iPad: Guardar imagen) o la descarga.
+
+Borrar dibujos guardados: en el menú, mantén pulsada (casi 1 segundo) la miniatura del dibujo en la tira "mis dibujos" y confirma. Se borra para siempre.
+La versión se ve flojita en la esquina inferior izquierda.
