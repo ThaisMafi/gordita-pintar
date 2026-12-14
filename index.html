@@ -91,6 +91,35 @@ button svg{width:34px;height:34px;display:block;pointer-events:none}
   #herr button svg{width:28px;height:28px}
 }
 @media (prefers-reduced-motion:reduce){.fiesta{animation:none;opacity:0}}
+
+/* Gordita viva (igual que en Juegos) */
+.gata{display:block;overflow:visible}
+.gata *{transform-box:fill-box}
+.gata .cuerpo{transform-origin:50% 100%;animation:respira 3.4s ease-in-out infinite}
+.gata .cabeza{transform-origin:50% 90%;animation:cabecea 5s ease-in-out infinite}
+.gata .cola{transform-origin:5% 95%;animation:cola 2.8s ease-in-out infinite}
+.gata .ojo{transform-origin:50% 50%;animation:parpadea 4.6s infinite}
+.gata .oreja{transform-origin:50% 100%}
+.gata .oreja.d{animation:oreja 6.5s infinite}
+.gata .oreja.i{animation:oreja 9s 2s infinite}
+.gata .cerrado{opacity:0}
+.gata .bigotes{transform-origin:50% 50%;animation:bigotea 7s ease-in-out infinite}
+@keyframes respira{50%{scale:1.025 .985}}
+@keyframes cabecea{0%,100%{rotate:0deg}50%{rotate:1.6deg}}
+@keyframes cola{0%,100%{rotate:-6deg}50%{rotate:10deg}}
+@keyframes parpadea{0%,92%,100%{scale:1 1}95%{scale:1 .1}}
+@keyframes oreja{0%,90%,100%{rotate:0deg}94%{rotate:-10deg}97%{rotate:4deg}}
+@keyframes bigotea{0%,90%,100%{rotate:0deg}94%{rotate:3deg}97%{rotate:-3deg}}
+.gata.salta-sola{animation:holita 9s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes holita{0%,86%,100%{transform:none}90%{transform:translateY(-7%) scaleY(1.04)}94%{transform:translateY(0) scale(1.05,.94)}97%{transform:none}}
+.gata.alegre .cola{animation-duration:.3s}
+.gata.alegre .boca{opacity:1}
+.gata.alegre .sonrisa{opacity:0}
+.gata.alegre .cabeza{animation:cabecea .4s ease-in-out infinite}
+#otro{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:52px;height:52px;border-radius:14px;background:#fff;border:3px solid var(--tinta);box-shadow:0 3px 0 var(--tinta);padding:5px;z-index:20;touch-action:manipulation;opacity:.9}
+#otro svg{width:100%;height:100%;display:block}
+#ver{opacity:.35}
+@media (prefers-reduced-motion:reduce){.gata,.gata *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -104,7 +133,7 @@ button svg{width:34px;height:34px;display:block;pointer-events:none}
   <button id="borrar" aria-label="Borrar todo" hidden><svg viewBox="0 0 40 40"><path d="M10 12H30L28 34H12Z" fill="#cfe4ff" stroke="#23395d" stroke-width="3" stroke-linejoin="round"/><path d="M7 12H33M16 12V8H24V12M16 18V29M24 18V29" fill="none" stroke="#23395d" stroke-width="3" stroke-linecap="round"/></svg></button>
   <button id="listo" aria-label="Terminar" hidden><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#7ee08a" stroke="#23395d" stroke-width="3"/><path d="M12 21L18 27L29 14" fill="none" stroke="#23395d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </header>
- <div id="menu"><div id="gordita"></div><div id="mis" hidden></div><div id="ayuda" hidden>Para borrar un dibujo guardado: mantén pulsada su miniatura</div><div id="galeria"></div></div>
+ <div id="menu"><button id="otro" aria-label="Gordita: Juegos"><svg viewBox="0 0 100 100"><g stroke="#23395d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26h26c-8-14 2-22 12-22s20 8 12 22h30v26c14-8 22 2 22 12s-8 20-22 12v24H10V72c12 8 20-2 20-10s-8-18-20-10z" fill="#7ed05b" transform="translate(6 6) scale(.8)"/></g></svg></button><div id="gordita"></div><div id="mis" hidden></div><div id="ayuda" hidden>Para borrar un dibujo guardado: mantén pulsada su miniatura</div><div id="galeria"></div></div>
  <div id="pintar" hidden>
   <div id="herr"></div>
   <div id="zona"><div id="lienzo"></div></div>
@@ -237,27 +266,32 @@ function di(t,guardar=true,animo){
 const calla=()=>{turnoVoz++;try{speechSynthesis.cancel()}catch(e){}};
 
 const quieto=false;
-const gordita=()=>`<svg class="gata" viewBox="0 0 200 200" role="img" aria-label="Gordita, la gata">
-<g class="cola"><path d="M146 160C196 166 204 112 178 92" fill="none" stroke="#23395d" stroke-width="26" stroke-linecap="round"/><path d="M146 160C196 166 204 112 178 92" fill="none" stroke="#939eb0" stroke-width="18" stroke-linecap="round"/></g>
+/* ---------- Gordita ---------- */
+const gordita=()=>`<svg class="gata salta-sola" viewBox="0 0 200 200" role="img" aria-label="Gordita, la gata">
+<g class="cola"><path d="M146 160C196 166 204 112 178 92" fill="none" stroke="#23395d" stroke-width="26" stroke-linecap="round"/><path d="M146 160C196 166 204 112 178 92" fill="none" stroke="#939eb0" stroke-width="18" stroke-linecap="round"/><path d="M166 157l0 -11M180 143l-10 -3M184 124l-10 0" fill="none" stroke="#6f7a8e" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M180 100C178 96 178 94 178 92" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/></g>
 <g class="cuerpo" stroke="#23395d" stroke-width="4" stroke-linejoin="round">
-<ellipse cx="100" cy="130" rx="80" ry="64" fill="#939eb0"/>
+<ellipse cx="100" cy="130" rx="80" ry="64" fill="#939eb0"/><path d="M30 108q12 4 16 16M24 132q12 2 18 12M170 108q-12 4-16 16M176 132q-12 2-18 12" fill="none" stroke="#6f7a8e" stroke-width="4" stroke-linecap="round" opacity=".7"/>
 <ellipse cx="100" cy="152" rx="46" ry="38" fill="#fff" stroke="none"/>
-<ellipse cx="76" cy="184" rx="26" ry="12" fill="#fff"/><ellipse cx="124" cy="184" rx="26" ry="12" fill="#fff"/>
+<ellipse cx="76" cy="184" rx="26" ry="12" fill="#fff"/><ellipse cx="124" cy="184" rx="26" ry="12" fill="#fff"/><path d="M66 178v8M76 176v10M86 178v8M114 178v8M124 176v10M134 178v8" fill="none" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
 </g>
 <g class="cabeza" stroke="#23395d" stroke-width="4" stroke-linejoin="round">
 <path class="oreja i" d="M44 62L54 14L94 42Z" fill="#939eb0"/><path class="oreja d" d="M156 62L146 14L106 42Z" fill="#939eb0"/>
 <path d="M56 46L60 28L78 41Z" fill="#ffb3bf" stroke="none"/><path d="M144 46L140 28L122 41Z" fill="#ffb3bf" stroke="none"/>
-<ellipse cx="100" cy="86" rx="60" ry="52" fill="#939eb0"/>
+<ellipse cx="100" cy="86" rx="60" ry="52" fill="#939eb0"/><path d="M100 38v13M86 40l3 11M114 40l-3 11" fill="none" stroke="#6f7a8e" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M42 96l-12 3 9 7zM158 96l12 3-9 7z" fill="#939eb0" stroke-width="3"/>
 <path d="M100 52C93 68 91 82 85 98H115C109 82 107 68 100 52Z" fill="#fff" stroke="none"/>
 <ellipse cx="100" cy="110" rx="36" ry="24" fill="#fff" stroke="none"/>
 <circle cx="56" cy="102" r="8" fill="#ff7a6b" opacity=".3" stroke="none"/><circle cx="144" cy="102" r="8" fill="#ff7a6b" opacity=".3" stroke="none"/>
-<g class="ojo"><ellipse cx="73" cy="84" rx="11" ry="12.5" fill="#cfe86a" stroke-width="3"/><ellipse cx="73" cy="85" rx="4" ry="9" fill="#23395d" stroke="none"/><circle cx="77" cy="79" r="3.2" fill="#fff" stroke="none"/></g>
-<g class="ojo"><ellipse cx="127" cy="84" rx="11" ry="12.5" fill="#cfe86a" stroke-width="3"/><ellipse cx="127" cy="85" rx="4" ry="9" fill="#23395d" stroke="none"/><circle cx="131" cy="79" r="3.2" fill="#fff" stroke="none"/></g>
+<g class="ojo"><ellipse cx="73" cy="84" rx="11" ry="12.5" fill="#cfe86a" stroke-width="3"/><ellipse cx="73" cy="85" rx="4" ry="9" fill="#23395d" stroke="none"/><circle cx="77" cy="79" r="3.2" fill="#fff" stroke="none"/><circle cx="69" cy="90" r="1.6" fill="#fff" stroke="none"/></g>
+<g class="cerrado"><path d="M62 83Q73 96 84 83M63 87l-5 4M73 93v7M83 87l5 4" fill="none" stroke-width="3.5" stroke-linecap="round"/></g>
+<g class="cerrado"><path d="M116 83Q127 96 138 83M117 87l-5 4M127 93v7M137 87l5 4" fill="none" stroke-width="3.5" stroke-linecap="round"/></g>
+<g class="ojo"><ellipse cx="127" cy="84" rx="11" ry="12.5" fill="#cfe86a" stroke-width="3"/><ellipse cx="127" cy="85" rx="4" ry="9" fill="#23395d" stroke="none"/><circle cx="131" cy="79" r="3.2" fill="#fff" stroke="none"/><circle cx="123" cy="90" r="1.6" fill="#fff" stroke="none"/></g>
 <path d="M93 98H107L100 107Z" fill="#ff8fa3" stroke-width="3"/>
-<path d="M100 107V111M100 111Q91 120 82 113M100 111Q109 120 118 113" fill="none" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="boca" cx="100" cy="119" rx="11" ry="9" fill="#a8323e" stroke-width="3" opacity="0"/>
-<path d="M60 108L22 100M60 114L20 116M62 120L26 132M140 108L178 100M140 114L180 116M138 120L174 132" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M100 107V111" fill="none" stroke-width="3" stroke-linecap="round"/><path class="sonrisa" d="M100 111Q91 120 82 113M100 111Q109 120 118 113" fill="none" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="boca" cx="100" cy="119" rx="11" ry="9" fill="#a8323e" stroke-width="3" opacity="0"/><ellipse class="boca" cx="100" cy="124" rx="6.5" ry="4" fill="#ff8fa3" stroke="none" opacity="0"/>
+<path class="bigotes" d="M60 108L22 100M60 114L20 116M62 120L26 132M140 108L178 100M140 114L180 116M138 120L174 132" fill="none" stroke-width="2.5" stroke-linecap="round"/>
 </g></svg>`;
+
+
 /* ---------- Dibujos para pintar: cada zona es una región independiente (zonas grandes, fáciles de tocar) ---------- */
 const f1=n=>Math.round(n*10)/10;
 function E(cx,cy,rx,ry,rot=0){
@@ -558,7 +592,7 @@ const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const azar=a=>a[Math.floor(Math.random()*a.length)];
 let frase='';
-const VERSION='v6';
+const VERSION='v7';
 let S=1.5;const VW=1000,VH=800,TINTA='#3a3a4a',GRUESO=4;
 const COLORES=['#ff4d4d','#ff9f1c','#ffd93d','#b5e61d','#3ec46d','#1fc8b4','#4fc3f7','#3b82f6','#7c5cff','#c65be0','#ff7eb6','#ffc2d6','#ffd1b0','#8d5a3b','#aab2c0','#3a3a4a'];
 const NOMBRE_COL=['rojo','naranja','amarillo','verde lima','verde','turquesa','celeste','azul','violeta','lila','rosa','rosa claro','color piel','marrón','gris','negro'];
@@ -724,7 +758,10 @@ const MIAUS=[()=>miau(480,860,540,.5),()=>miau(600,980,680,.36),()=>miau(430,720
 function tocaGordita(){
   const g=$('gordita');if(g.animate)g.animate([{scale:'1 1'},{scale:'1.2 .82',offset:.3},{scale:'.94 1.1',offset:.6},{scale:'1 1'}],{duration:420,easing:'ease-out'});
   MIAUS[miauK++%3]();
+  const s=g.querySelector('.gata');if(s){s.classList.add('alegre');setTimeout(()=>s.classList.remove('alegre'),1100)}
 }
+/* acceso al otro juego: hay que mantener pulsado (así la niña no sale sin querer) */
+{const o=$('otro');let tm=0;o.addEventListener('pointerdown',()=>{o.style.transform='scale(.92)';tm=setTimeout(()=>{location.href='https://gordita-juegosweb.vercel.app/'},800)});['pointerup','pointercancel','pointerleave'].forEach(ev=>o.addEventListener(ev,()=>{clearTimeout(tm);o.style.transform=''}))}
 
 /* ----- lienzo ----- */
 const rasc=document.createElement('canvas');rasc.width=500;rasc.height=400;const rg2=rasc.getContext('2d');
